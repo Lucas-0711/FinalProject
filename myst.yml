@@ -4,13 +4,14 @@ project:
   title: 'Cardiac T1 Mapping'
   subtitle: MOLLI, ShMOLLI, SASHA and their pitfalls. An extension of the qMRI mOOC
   authors:
-    - name: Lucas   # TODO: add your full name
+    - name: Lucas Schulze
       affiliations:
         - Polytechnique Montréal
+        - GBM8360E
   copyright: '2026'
   license: CC-BY-4.0
   open_access: true
-  date: 2026-11-24
+  date: 2026-11-30
   keywords:
     - MRI
     - T1 mapping
