@@ -7,17 +7,17 @@ measuring T1 in the heart is difficult, how the three most common cardiac method
 
 **Read it online:** https://lucas-0711.github.io/FinalProject/
 
-Final project for GBM8360E (Polytechnique Montréal), by Lucas Schulze.
+Final project for GBM8360E (Polytechnique Montréal).
 
 ## Contents
 
-| Page | Topic | Interactive figures |
-|---|---|---|
-| 1. Why measure T1 in the heart? | T1 recap, what T1 tells us about the heart, why the heart is hard to measure | a simulated T1 map |
-| 2. From inversion recovery to Look-Locker | Look-Locker readouts, T1* and its correction | the magnetization during each readout |
-| 3. MOLLI, ShMOLLI and SASHA side by side | how the three methods sample the recovery curve | all three methods side by side |
-| 4. What can go wrong | heart rate, newer MOLLI schemes, noise, magnetization transfer, measurements in pig hearts | six figures |
-| 5. Summary | key points and a comparison table | none |
+| Page | Topic |
+|---|---|
+| 1. Why measure T1 in the heart? | T1 recap, what T1 tells us about the heart, why the heart is hard to measure |
+| 2. From inversion recovery to Look-Locker | Look-Locker readouts, T1* and its correction |
+| 3. MOLLI, ShMOLLI and SASHA side by side | how the three methods sample the recovery curve |
+| 4. What can go wrong | heart rate, newer MOLLI schemes, noise, magnetization transfer, measurements in pig hearts |
+| 5. Summary | key points and a comparison table |
 
 Each figure comes with a few "Try this" prompts that say what to change and what to look for.
 
@@ -27,26 +27,6 @@ All figures except one are simulations with a deliberately simplified model (per
 inversion and saturation pulses, each image treated as one effective pulse, no motion).
 They show timing and trends, not exact clinical values. The pig-heart figure shows
 measured data from Hafyane et al. (2018).
-
-## Run it locally
-
-You need Python 3. In a terminal, inside this folder (on Windows, use the Anaconda Prompt):
-
-    pip install -r requirements.txt
-    myst start --execute
-
-Then open http://localhost:3000. The first build takes about a minute, because all
-figure notebooks are executed.
-
-## Repository structure
-
-    01-why-t1-heart.md ... 05-summary.md   the five pages of the book
-    index.md                               landing page
-    myst.yml                               configuration (table of contents, abbreviations, export)
-    bibliography/references.bib            references
-    notebooks/                             one notebook per figure
-    notebooks/cardiac_sim.py               shared simulation of MOLLI, ShMOLLI and SASHA
-    .github/workflows/deploy.yml           builds and publishes the website on every push
 
 ## Main sources
 
