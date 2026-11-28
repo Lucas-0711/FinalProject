@@ -18,6 +18,7 @@ numbering:
 - **MOLLI is precise but underestimates T1**, especially for long T1 at high heart rates.
   ShMOLLI is faster and less sensitive to heart rate, but less precise. **SASHA is closer to
   the true T1 but noisier.**
+- Newer MOLLI schemes that count the rest in seconds remove most of the heart-rate effect.
 - In real tissue, the biggest source of error is **magnetization transfer**, which mainly
   lowers the T1 of MOLLI and ShMOLLI ([](./04-issues.md)).
 - T1 values from different methods cannot be compared directly. Normal values are **only

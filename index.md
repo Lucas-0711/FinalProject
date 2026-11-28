@@ -10,9 +10,9 @@ measurement becomes much harder: why that is, how the three most common cardiac 
 (MOLLI, ShMOLLI and SASHA) work, and what can go wrong with each of them. The main source is the book chapter *Fundamentals of Cardiac T1
 Mapping* [@barral2018].
 
-Each page first explains an idea and then shows it in an interactive figure. The
+Most pages first explain an idea and then show it in an interactive figure. The
 "Try this" prompts under each figure tell you what to change and what to look for. Most
-figures are simulations; the last one shows measured data from pig hearts.
+figures are simulations; one shows measured data from pig hearts.
 
 ## Contents
 

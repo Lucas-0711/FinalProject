@@ -16,7 +16,26 @@ is practically complete. In a T1-weighted image, a tissue with a **short T1** ha
 more by the time of the next pulse and appears **brighter**, while a tissue with a **long
 T1** appears **darker**. A T1 map goes one step further: from several images taken at
 different times during the recovery, a curve is fitted in every pixel, which gives T1 in
-milliseconds [@barral2018].
+milliseconds [@barral2018]. {numref}`fig-t1-map` shows this for a simulated slice of the
+heart. In a T1 map the colour shows the T1 value itself, so a **long T1 appears bright**,
+the opposite of a T1-weighted image.
+
+:::{figure} #fig-t1-map-output
+:label: fig-t1-map
+Simulated T1 map of a short-axis slice of the heart: blood pool in the middle
+(T1 = 1600 ms), heart muscle around it (1000 ms) and one inflamed segment (1100 ms, chosen
+for illustration). Left: the T1 map, from eight simulated images with noise (SNR 50) and one
+fit per pixel. Right: the signal of the pixel chosen with the slider (red square) and its
+fitted curve.
+:::
+
+**Try this** in {numref}`fig-t1-map`:
+
+- Start with healthy muscle (T1 ≈ 993 ms), then move to inflamed muscle (1091 ms). The
+  curve recovers a bit more slowly.
+- The difference is only 10%, and single pixels scatter by about ±35 ms because of the
+  noise. Still, the inflamed segment stands out clearly in the map.
+- Move to blood: the slowest recovery, T1 ≈ 1623 ms.
 
 ## What T1 tells us about the heart
 

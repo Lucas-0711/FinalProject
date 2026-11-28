@@ -52,6 +52,49 @@ tissue is chosen with the dropdown menu. Same simplified model as in
   section). The exact heart rate of the jump comes from our simplified rule, but the
   switching itself is how ShMOLLI works.
 
+{numref}`fig-heart-rate` shows *that* MOLLI's error grows with the heart rate.
+{numref}`fig-hr-scan` shows *why*: it is {numref}`fig-side-by-side` again, for blood, with a
+heart-rate slider.
+
+:::{figure} #fig-hr-scan-output
+:label: fig-hr-scan
+Simulated MOLLI, ShMOLLI and SASHA for blood (T1 = 1600 ms), with the heart rate set by the
+slider (40 to 120 beats per minute). Same panels as {numref}`fig-side-by-side`: left the scan
+over time with $M_z$ just before each inversion (diamonds), right the images sorted by TI
+with the fit and the resulting T1.
+:::
+
+**Try this** in {numref}`fig-hr-scan`:
+
+- Start at 60 beats per minute. MOLLI's diamonds are at 0.95 and its T1 is 7.7% too low.
+- Move to 100 and then 120. The scan gets shorter, and so do the three rest heartbeats. The
+  diamonds drop to 0.79 and 0.71, so the second and third inversions start from a lower
+  $M_z$. Their images (green, purple) lie on a lower curve and pull the fit down: −15.1% and
+  −18.9%.
+- In the ShMOLLI row the diamonds drop even further, but images 6 and 7 stay hollow. ShMOLLI
+  only uses the first five images, so its error stays at about −5 to −6%.
+- SASHA stays exact at every heart rate.
+
+Newer versions of MOLLI reduce this problem [@kellman2014]. One uses fewer inversions: 5(3)3
+needs 11 heartbeats instead of 17, and is also the scheme of the pig-heart study below.
+Another counts in seconds instead of heartbeats: 5s(3s)3s takes images for at least 5 s,
+rests for at least 3 s, and takes images for at least 3 s again. At a fast heart rate, more
+heartbeats fit into these times, so $M_z$ gets the same time to recover.
+
+:::{figure} #fig-molli-schemes-output
+:label: fig-molli-schemes
+Error of MOLLI's fitted T1 as a function of heart rate for the original 3(3)3(3)5 scheme,
+5(3)3 and 5s(3s)3s. The tissue is chosen with the dropdown menu. Same simplified model as
+{numref}`fig-heart-rate`, without noise.
+:::
+
+**Try this** in {numref}`fig-molli-schemes`:
+
+- For blood, from 40 to 120 beats per minute, the original goes from −5.6% to −18.9%,
+  5(3)3 from −5.9% to −10.2%, and 5s(3s)3s stays between −6.6% and −5.8%.
+- At 40 beats per minute, 5s(3s)3s is even slightly worse than the original. **Counting in
+  seconds removes the effect of the heart rate, not the bias itself.**
+
 ## Noise
 
 Every real image contains some random noise. If we measured the same heart many times, we
@@ -145,7 +188,7 @@ Average T1 of six ex vivo pig hearts at 3T measured with inversion recovery (ref
 MOLLI, ShMOLLI and SASHA, before and after formalin fixation (dropdown menu). Left: measured
 T1, with the reference as a dashed line. Right: difference to the reference. Data from
 Table 1 of [@hafyane2018]. Note that this study used a MOLLI scheme with two inversions,
-5(3)3, at a simulated heart rate of 60 beats per minute.
+5(3)3 (see {numref}`fig-molli-schemes`), at a simulated heart rate of 60 beats per minute.
 :::
 
 **The answer to the first question is yes:** MOLLI was 11% and ShMOLLI 17% below the
@@ -160,11 +203,13 @@ and why the methods agree in phantoms, which contain little MT, but not in patie
 
 ## Other effects
 
-A few more effects can bias the result. They are not part of our simulation:
+A few more effects can bias the result. Apart from the first one, they are not part of our
+simulation:
 
-- **Inversion efficiency.** The fit assumes a perfect 180° inversion, but even adiabatic
-  inversion pulses only reach about 155° in tissue [@barral2018]. For a simple IR fit that
-  assumes 180°, this alone makes T1 about 9% too short.
+- **Inversion efficiency.** The $B/A$ correction assumes a perfect 180° inversion, but even
+  adiabatic inversion pulses only reach about 155° in tissue [@barral2018]. In our
+  simulation, a 155° inversion lowers MOLLI's T1 for native myocardium from 961 to 873 ms,
+  and ShMOLLI behaves the same way. SASHA uses no inversion and is not affected.
 - **T2.** The bSSFP readout of MOLLI and ShMOLLI makes them sensitive to T2 in simulations
   and phantoms, while SASHA is not [@barral2018]. In the pig hearts, however, T2 explained
   much less of the error than MT [@hafyane2018].

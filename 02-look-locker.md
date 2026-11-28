@@ -45,6 +45,10 @@ this means depends on where $M_z$ is:
 - When $M_z$ is positive (arrow pointing up), towards zero means down. The tip **works
   against the recovery**, which is why the curve never reaches $M_0$.
 
+The pulse always rotates the magnetization the same way, so an arrow pointing down tips to
+the other side than an arrow pointing up. In both cases it moves towards the transverse
+plane.
+
 :::{figure} #fig-ll-tip-output
 :label: fig-ll-tip
 One Look-Locker readout after another for muscle (T1 = 1130 ms), with a readout every
@@ -76,10 +80,23 @@ how often we read out. With a flip angle of 8° and a readout every 100 ms, whic
 to a real scan, muscle (T1 = 1130 ms) gives T1\* ≈ 1018 ms, so 10% too short
 [@deichmann1992].
 
-The true T1 can be recovered from the fitted curve. If $A$ is the level the curve settles
-at and $B$ the distance from the first point to this level, then
-$T1 = T1^* \left(B/A - 1\right)$ [@barral2018]. This correction uses only values from the
-fit, so it **does not need the flip angle**, which is never known exactly in a real scan.
+The measured points are fitted with
+
+```{math}
+:label: eq-ll
+S(t) = A - B\, e^{-t/T1^*}
+```
+
+where $A$ is the level the curve settles at and $B$ the distance from the start of the
+fitted curve (at $t = 0$) to this level. The true T1 can then be recovered with
+
+```{math}
+:label: eq-ll-correction
+T1 = T1^* \left(\frac{B}{A} - 1\right)
+```
+
+[@barral2018]. This correction uses only values from the fit, so it **does not need the
+flip angle**, which is never known exactly in a real scan.
 MOLLI and ShMOLLI in the next section use exactly this correction.
 
 Look-Locker solves the speed problem, but the heart adds another one: it moves. The next

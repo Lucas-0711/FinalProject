@@ -23,17 +23,7 @@ project:
   # Hover any of these in the rendered text to see the expansion.
   abbreviations:
     MRI: Magnetic resonance imaging
-    MR: Magnetic resonance
-    TR: Repetition Time
-    TE: Echo Time
-    FA: Flip Angle
-    FOV: Field of view
-    PE: Phase encode
-    RO: Readout
-    FFT: Fast Fourier Transform
-    DFT: Discrete Fourier Transform
     SNR: Signal-to-noise ratio
-    CSF: Cerebrospinal fluid
     IR: Inversion recovery
     TI: Inversion time
     ECG: Electrocardiogram
@@ -44,11 +34,8 @@ project:
     bSSFP: Balanced steady-state free precession
     RR: Time between two heartbeats (from one R-peak of the ECG to the next)
     TS: Saturation time
-    SAR: Specific absorption rate
     SD: Standard deviation
     MT: Magnetization transfer
-    SCMR: Society for Cardiovascular Magnetic Resonance
-    NIST: National Institute of Standards and Technology
 
   bibliography:
     - bibliography/references.bib
@@ -91,11 +78,17 @@ project:
     # `hidden: true` keeps it built and referenceable without publishing it as a
     # chapter of its own, so the reader gets the figure in context rather than a
     # second copy next to a page of source code.
+    - file: notebooks/fig0_t1_map.ipynb
+      hidden: true
     - file: notebooks/fig1_ll_readouts.ipynb
       hidden: true
     - file: notebooks/fig2_side_by_side.ipynb
       hidden: true
     - file: notebooks/fig3_heart_rate.ipynb
+      hidden: true
+    - file: notebooks/fig3b_hr_scan.ipynb
+      hidden: true
+    - file: notebooks/fig3c_molli_schemes.ipynb
       hidden: true
     - file: notebooks/fig4_precision.ipynb
       hidden: true

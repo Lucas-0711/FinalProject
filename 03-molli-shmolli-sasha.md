@@ -22,25 +22,8 @@ readouts from the previous section, this burst takes away some $M_z$.
 The price of one image per heartbeat is that the points on the recovery curve are now
 about one RR interval apart, roughly 1 s at 60 beats per minute. One inversion therefore
 only gives a few points. MOLLI, ShMOLLI and SASHA solve this problem in three different
-ways. {numref}`fig-side-by-side` shows all three at once, and the sections below explain
-what you see in each row.
-
-:::{figure} #fig-side-by-side-output
-:label: fig-side-by-side
-Simulated MOLLI (top), ShMOLLI (middle) and SASHA (bottom) at 60 beats per minute. The
-tissue is chosen with the dropdown menu. Left: $M_z$ during the scan with the heartbeats,
-the preparation pulses (inversion or saturation) and the images, on the same time axis for
-all three methods. The diamonds give $M_z$ just before each inversion; the dashed line
-marks full recovery. Right: the same images sorted by their time after the last preparation
-pulse, with the fitted curve (dashed), the resulting T1, and the ideal recovery without
-any readouts (thick gray) for comparison. Both panels of a row use the same
-y-axis, and each image has the same colour on both sides: the colour shows after which
-inversion (or saturation) it was taken. Hollow images are not used in the fit. Hovering
-over an image shows its number, its TI or TS and its $M_z$.
-For SASHA, the first image without saturation is drawn at the right edge. Simplified model:
-perfect inversion and saturation, no noise, and each image treated as a single pulse of
-35°.
-:::
+ways. The next three sections explain each method, and {numref}`fig-side-by-side` then
+shows all three side by side.
 
 ## MOLLI
 
@@ -56,7 +39,12 @@ different TI (in our simulation 100, 180 and 260 ms). When all 11 images are sor
 their TI, they fill the recovery curve much more densely than one image per second would.
 The curve is fitted with the Look-Locker model and corrected with the $B/A$ correction from
 the [previous section](#ll-correction). Since MOLLI uses a bSSFP readout, this
-correction is an empirical one [@barral2018].
+correction is an empirical one [@barral2018]. It was derived for plain Look-Locker, with
+small readouts at short, equal intervals after a single inversion. MOLLI instead takes one
+much stronger image per heartbeat, after three different inversions. The correction is
+therefore **only approximate**, and the error grows the more $M_z$ each image takes away.
+Even for native myocardium, which recovers almost fully between the inversions, our
+simulation gives 961 ms instead of 1000 ms.
 
 ## ShMOLLI
 
@@ -69,7 +57,7 @@ and cannot hold their breath for 17 heartbeats.
 Images 1 to 5 all come after the first inversion, which starts from a fully recovered
 $M_z$. After that there is only one heartbeat of rest before the next inversion. For a
 **long T1**, $M_z$ has not recovered by then: for blood it is only at 0.88 before the
-second inversion and 0.48 before the third. Images 6 and 7 would then lie on a lower curve
+second inversion and 0.48 before the third (see {numref}`fig-side-by-side`). Images 6 and 7 would then lie on a lower curve
 and pull T1 down, so they are **dropped** [@barral2018]. For a **short T1**, $M_z$ is back
 to almost 1, and the two images add points at TI = 180 and 260 ms, exactly where a fast
 curve still changes. Without them, only one of the five points (at 100 ms) lies in the
@@ -99,6 +87,27 @@ curve starts at zero instead of $-M_0$, SASHA covers only half the signal range 
 inversion methods, which makes it more sensitive to noise [@barral2018].
 
 ## Comparing them
+
+{numref}`fig-side-by-side` puts the three methods next to each other, simulated for the
+same tissue and the same heart rate. Each row shows one method: the scan over time on the
+left, and all images sorted on one recovery curve on the right.
+
+:::{figure} #fig-side-by-side-output
+:label: fig-side-by-side
+Simulated MOLLI (top), ShMOLLI (middle) and SASHA (bottom) at 60 beats per minute. The
+tissue is chosen with the dropdown menu. Left: $M_z$ during the scan with the heartbeats,
+the preparation pulses (inversion or saturation) and the images, on the same time axis for
+all three methods. The diamonds give $M_z$ just before each inversion; the dashed line
+marks full recovery. Right: the same images sorted by their time after the last preparation
+pulse, with the fitted curve (dashed), the resulting T1, and the ideal recovery without
+any readouts (thick gray) for comparison. Both panels of a row use the same
+y-axis, and each image has the same colour on both sides: the colour shows after which
+inversion (or saturation) it was taken. Hollow images are not used in the fit. Hovering
+over an image shows its number, its TI or TS and its $M_z$.
+For SASHA, the first image without saturation is drawn at the right edge. Simplified model:
+perfect inversion and saturation, no noise, and each image treated as a single pulse of
+35°.
+:::
 
 **Try this** in {numref}`fig-side-by-side`:
 
