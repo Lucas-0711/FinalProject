@@ -83,7 +83,11 @@ project:
       hidden: true
     - file: notebooks/fig1_ll_readouts.ipynb
       hidden: true
+    - file: notebooks/fig1b_ll_curve.ipynb
+      hidden: true
     - file: notebooks/fig2_side_by_side.ipynb
+      hidden: true
+    - file: notebooks/fig2b_molli_fit.ipynb
       hidden: true
     - file: notebooks/fig3_heart_rate.ipynb
       hidden: true

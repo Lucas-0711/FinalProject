@@ -72,13 +72,30 @@ and after the tip).
 (ll-correction)=
 ## T1\*: what we actually measure
 
-When we fit an exponential to the Look-Locker points, we get the time constant of the
-*measured* curve. It is not the T1 of the tissue, because every readout disturbs the
-recovery. We call it the apparent T1, written T1\*. **T1 is a property of the tissue, T1\*
-is a property of the tissue and the measurement**: it also depends on the flip angle and on
-how often we read out. With a flip angle of 8° and a readout every 100 ms, which is close
-to a real scan, muscle (T1 = 1130 ms) gives T1\* ≈ 1018 ms, so 10% too short
-[@deichmann1992].
+{numref}`fig-ll-curve` shows the whole Look-Locker curve next to the recovery without
+readouts. It has the same exponential shape, but differs in three ways:
+
+- It **rises faster**. Every readout takes away a little $M_z$, so the recovery looks
+  quicker than it is. Its time constant is called the apparent T1, written T1\*.
+- It **levels off lower**, at a level $A$ below $M_0$. At this level the readouts pull
+  $M_z$ down exactly as much as the recovery pushes it up.
+- It **starts** at almost the same point, about $-M_0$, right after the inversion.
+
+**T1 is a property of the tissue, T1\* is a property of the tissue and the measurement.**
+For plain Look-Locker, T1\* follows from T1, the flip angle $\alpha$ and the time $\tau$
+between two readouts [@deichmann1992; @barral2018]:
+
+```{math}
+:label: eq-tstar
+\frac{1}{T1^*} = \frac{1}{T1} - \frac{\ln(\cos\alpha)}{\tau}
+```
+
+The first term is the true recovery. The second term is the loss from the readouts: since
+$\ln(\cos\alpha)$ is negative, it makes $1/T1^*$ larger and T1\* shorter. A larger flip angle
+or more frequent readouts make T1\* shorter. The equation holds for small flip angles (below
+about 10°) and readouts much closer together than T1 [@barral2018]. With a flip angle of 8°
+and a readout every 100 ms, which is close to a real scan, muscle (T1 = 1130 ms) gives
+T1\* ≈ 1018 ms, so 10% too short.
 
 The measured points are fitted with
 
@@ -88,7 +105,9 @@ S(t) = A - B\, e^{-t/T1^*}
 ```
 
 where $A$ is the level the curve settles at and $B$ the distance from the start of the
-fitted curve (at $t = 0$) to this level. The true T1 can then be recovered with
+fitted curve (at $t = 0$) to this level. The three numbers of the fit describe exactly the
+three features above: $A$ where the curve levels off, $A - B$ where it starts, and T1\* how
+fast it rises. The true T1 can then be recovered with
 
 ```{math}
 :label: eq-ll-correction
@@ -97,7 +116,26 @@ T1 = T1^* \left(\frac{B}{A} - 1\right)
 
 [@barral2018]. This correction uses only values from the fit, so it **does not need the
 flip angle**, which is never known exactly in a real scan.
-MOLLI and ShMOLLI in the next section use exactly this correction.
+
+:::{figure} #fig-ll-curve-output
+:label: fig-ll-curve
+The Look-Locker curve for muscle (T1 = 1130 ms) with one readout every 100 ms, for the flip
+angle set with the slider. Left: $M_z$ at each readout, the fitted curve with $A$ and $B$
+(orange), and the recovery without readouts (thick gray). The dashed line marks $M_0$.
+Right: T1\* and the corrected T1 for every flip angle; the dashed line is the true T1.
+:::
+
+**Try this** in {numref}`fig-ll-curve`:
+
+- At 8°, the fit gives $A$ = 0.90 and $B$ = 1.91. The curve starts at
+  $A - B$ = −1.01, levels off at 0.90 instead of 1, and has T1\* = 1018 ms, the same value
+  as {eq}`eq-tstar` gives. The correction gives 1136 ms (true: 1130 ms).
+- Move to 20°. The curve levels off at only 0.61 and T1\* drops to 664 ms, but the
+  corrected T1 stays at 1166 ms. For large flip angles the correction is only approximate
+  (+3%).
+- Move to 2°. The points almost lie on the gray curve.
+- Keep this shape in mind: the curves of MOLLI and ShMOLLI in the next section look the
+  same, and they use the same correction.
 
 Look-Locker solves the speed problem, but the heart adds another one: it moves. The next
 section shows how MOLLI, ShMOLLI and SASHA fit the readouts into the heartbeat.

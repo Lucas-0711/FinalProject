@@ -22,8 +22,28 @@ readouts from the previous section, this burst takes away some $M_z$.
 The price of one image per heartbeat is that the points on the recovery curve are now
 about one RR interval apart, roughly 1 s at 60 beats per minute. One inversion therefore
 only gives a few points. MOLLI, ShMOLLI and SASHA solve this problem in three different
-ways. The next three sections explain each method, and {numref}`fig-side-by-side` then
-shows all three side by side.
+ways. The next sections explain each method, and {numref}`fig-side-by-side` then shows
+all three side by side.
+
+## From Look-Locker to MOLLI
+
+MOLLI is Look-Locker adapted to the heartbeat [@messroghli2004; @barral2018]. It keeps the
+idea and the curve of [Look-Locker](#ll-correction), but collects the points differently:
+
+| | Plain Look-Locker | MOLLI |
+|---|---|---|
+| Readouts | small flip angle, one every ~100 ms | one bSSFP image per heartbeat (~1 s) |
+| Inversions | 1 | 3, each 80 ms later in the heartbeat |
+| Points on the curve | ~50 from one inversion | 11 from three inversions, merged by TI |
+| Model | $A - B\, e^{-t/T1^*}$ | the same |
+| Correction | $T1^*(B/A - 1)$, follows from the physics | the same formula, used empirically |
+
+So MOLLI's curve is a Look-Locker curve with the same shape as in {numref}`fig-ll-curve`:
+it rises faster than the true recovery and levels off below 1. What changes are the
+readouts: one bSSFP image takes away much more $M_z$ than a small spoiled readout, and the
+images are about 1 s apart instead of 100 ms. {eq}`eq-tstar` therefore no longer
+holds, and the correction is used as an empirical rule [@barral2018]. ShMOLLI is built in
+the same way. SASHA is not a Look-Locker method: it uses saturation and its own model.
 
 ## MOLLI
 
@@ -37,14 +57,54 @@ original scheme is called 3(3)3(3)5 [@barral2018]: 3 images after the first inve
 The inversions are timed so that the first image after each inversion has a slightly
 different TI (in our simulation 100, 180 and 260 ms). When all 11 images are sorted by
 their TI, they fill the recovery curve much more densely than one image per second would.
-The curve is fitted with the Look-Locker model and corrected with the $B/A$ correction from
-the [previous section](#ll-correction). Since MOLLI uses a bSSFP readout, this
-correction is an empirical one [@barral2018]. It was derived for plain Look-Locker, with
+How these 11 images become one T1 is shown step by step in the next section.
+
+(molli-fit)=
+## How MOLLI's curve is fitted
+
+{numref}`fig-molli-fit` goes through the fit for native myocardium, step by step:
+
+1. **Sort by TI.** Every image gets its TI, the time since *its own* inversion, and all 11
+   images are sorted by it. Since the three inversions are 80 ms apart, the three groups
+   interleave and fill each other's gaps.
+2. **Restore the sign.** The scanner only gives the magnitude of each image, so the early
+   images, where $M_z$ is still negative, look positive. A common fix is to fit several
+   times: with all points positive, then with the earliest point flipped, then the first
+   two, and so on. The version with the smallest fit error is kept [@xue2013]. Our other
+   simulated figures skip this step and fit the true signs directly.
+3. **Fit $A$, $B$ and T1\*.** A least-squares fit finds the values in {eq}`eq-ll` for
+   which the curve lies closest to the points (see
+   [data fitting](https://qmrlab.org/mooc/t1-mapping#data-fitting)).
+4. **Correct.** $T1 = T1^*(B/A - 1)$ turns T1\* into T1.
+
+For native myocardium, the fit gives $A$ = 0.91, $B$ = 1.95 and T1\* = 839 ms, so
+T1 = 839 × (1.95 / 0.91 − 1) = 961 ms. The correction was derived for plain Look-Locker, with
 small readouts at short, equal intervals after a single inversion. MOLLI instead takes one
 much stronger image per heartbeat, after three different inversions. The correction is
 therefore **only approximate**, and the error grows the more $M_z$ each image takes away.
-Even for native myocardium, which recovers almost fully between the inversions, our
-simulation gives 961 ms instead of 1000 ms.
+That is why even native myocardium, which recovers almost fully between the inversions,
+gives 961 ms instead of 1000 ms.
+
+ShMOLLI is fitted in the same way, with five or seven images. SASHA needs neither step 2
+(its signal is never negative) nor step 4: it fits its own model directly.
+
+:::{figure} #fig-molli-fit-output
+:label: fig-molli-fit
+How MOLLI turns 11 images into one T1, simulated for native myocardium (T1 = 1000 ms) at
+60 beats per minute. The slider goes through the steps. The colour of each image shows
+after which inversion it was taken, as in {numref}`fig-side-by-side`. Last step: the
+recovery with the corrected T1 (black) and the true recovery (thick gray).
+:::
+
+**Try this** in {numref}`fig-molli-fit`:
+
+- Step through "inversion 1" to "+ inversion 3". Each inversion alone gives only a few
+  points about 1 s apart; together they give 11.
+- At "restore the sign", the first three points (TI = 100, 180 and 260 ms) jump below
+  zero. Before, the points form a V shape that no recovery curve could follow.
+- At "fit", compare with {numref}`fig-ll-curve`: the same shape, levelling off at
+  $A$ = 0.91 instead of 1.
+- At "correct", the black curve almost covers the gray one: 961 ms instead of 1000 ms.
 
 ## ShMOLLI
 
@@ -125,7 +185,8 @@ perfect inversion and saturation, no noise, and each image treated as a single p
   images lie slightly **above** it and the late ones **below** it. These are the same two
   effects as in {numref}`fig-ll-tip`: while $M_z$ is negative the readouts push it towards
   zero, once it is positive they pull it down. The fit therefore gives T1\*, which is then
-  corrected as explained in the previous section.
+  corrected as explained in
+  [How MOLLI's curve is fitted](#molli-fit).
 - Look at the SASHA row. Every image starts again from zero after its saturation pulse, so
   nothing from the previous heartbeat matters. The images lie on the ideal curve, and the
   fit finds the true T1.
